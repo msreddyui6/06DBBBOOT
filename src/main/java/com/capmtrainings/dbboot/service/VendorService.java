@@ -48,11 +48,18 @@ public class VendorService {
         }
     }
 
-    public void deleteVendorByID(String vendorId) {
+    public String deleteVendorByID(String vendorId) {
         vendorDB.deleteById(vendorId);
+        return "Deleted vendor with ID: " + vendorId;
     }
 
-    
+    public List<Vendor> getVendorByCompanyName(String companyName) {
+        return vendorDB.findByCompanyName(companyName);
+    }
+
+    public List<Vendor> getVendorByEmail(String email) {
+        return vendorDB.findByEmail(email);
+    }
 
 }
 

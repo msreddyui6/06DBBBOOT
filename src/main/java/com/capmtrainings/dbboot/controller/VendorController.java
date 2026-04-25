@@ -59,5 +59,15 @@ public class VendorController {
     public void deleteVendor(@PathVariable String id) {
         myVendorSrv.deleteVendorByID(id);
     }
+    // http://localhost:8080/vendor/search?companyName=TCS
+   @RequestMapping("/vendor/search")
+   public List<Vendor> searchByCompanyString(@RequestParam String companyName) {
+       return myVendorSrv.getVendorByCompanyName(companyName);
+   }
+
+   @RequestMapping("/vendor/lookup/{email}")
+   public List<Vendor> lookupVendorByEmail(@PathVariable String email) {
+       return myVendorSrv.getVendorByEmail(email);
+   }
 
 }
