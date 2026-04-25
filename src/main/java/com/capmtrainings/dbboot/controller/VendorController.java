@@ -64,7 +64,7 @@ public class VendorController {
    public List<Vendor> searchByCompanyString(@RequestParam String companyName) {
        return myVendorSrv.getVendorByCompanyName(companyName);
    }
-
+// http://localhost:8080/vendor/lookup/sap
    @RequestMapping("/vendor/lookup/{email}")
    public List<Vendor> lookupVendorByEmail(@PathVariable String email) {
        return myVendorSrv.getVendorByEmail(email);
